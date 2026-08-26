@@ -1,0 +1,12 @@
+{
+  "session": "jsr-diorama",
+  "entries": [
+    { "intent": "scaffold", "tool": "write+bash", "rationale": "vite+three, approve esbuild scripts", "result_code": "ok" },
+    { "intent": "asset-pipeline", "tool": "blender --background --python", "rationale": "blender as deterministic asset compiler, Y-up conversion at source", "result_code": "ok" },
+    { "intent": "runtime-modules", "tool": "write", "rationale": "unix: style/world/player/graffiti/main each one job", "result_code": "ok" },
+    { "intent": "stack-question", "tool": "answer", "rationale": "reject SolidStart/TanStack/Ark for canvas toy; vanilla is the forefront", "result_code": "ok" },
+    { "intent": "debug", "tool": "chrome-devtools console/network", "rationale": "THREE import missing; array material crash; ground z-flip; rail anchor", "result_code": "fixed" },
+    { "intent": "product-loop", "tool": "write", "rationale": "boot→attract→play lifecycle, best score, context-loss recovery, reduced-motion", "result_code": "ok" },
+    { "intent": "e2e-verify", "tool": "chrome-devtools screenshot+console", "rationale": "live play observed: 1600 pts, 4 tags, grind active, console clean", "result_code": "ship" }
+  ]
+}

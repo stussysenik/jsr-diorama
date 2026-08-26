@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Jet-Set-Radio-flavoured 2.5D skate diorama — Blender-compiled assets, three.js toon runtime." />
+<meta name="theme-color" content="#ffe9b8" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='12' fill='%23ff3d7f' stroke='%231b1430' stroke-width='4'/></svg>" />
+<title>JSR DIORAMA — blender × three.js</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; background: #ffe9b8; font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; }
+  #app { position: fixed; inset: 0; }
+  #hud { position: fixed; inset: 0; pointer-events: none; user-select: none; }
+  .chip {
+    position: absolute; padding: 10px 18px; border: 3px solid #1b1430;
+    border-radius: 14px; background: #fff4e0; color: #1b1430;
+    font-weight: 900; letter-spacing: 0.04em;
+    box-shadow: 4px 4px 0 #1b1430;
+  }
+  #brand { top: 20px; left: 20px; transform: rotate(-2deg); background: #ff3d7f; color: #fff4e0; font-size: 18px; }
+  #best { top: 20px; right: 20px; transform: rotate(2deg); background: #ffc53d; font-size: 16px; }
+  #hint { bottom: 20px; left: 20px; transform: rotate(-1deg); font-size: 14px; font-weight: 700; opacity: 0.92; }
+  #score {
+    position: absolute; top: 18px; left: 50%; transform: translateX(-50%) rotate(1deg);
+    min-width: 140px; text-align: center; padding: 8px 26px;
+    border: 3px solid #1b1430; border-radius: 16px; background: #21d0e0;
+    color: #1b1430; font-size: 32px; font-weight: 900; font-variant-numeric: tabular-nums;
+    box-shadow: 4px 4px 0 #1b1430;
+  }
+  #flash {
+    position: absolute; top: 34%; left: 50%; transform: translate(-50%, -50%);
+    font-size: 44px; font-weight: 900; color: #ff7a29;
+    -webkit-text-stroke: 2px #1b1430; paint-order: stroke fill;
+    opacity: 0; white-space: nowrap;
+  }
+  #flash.pop { animation: pop 0.9s ease-out forwards; }
+  @keyframes pop {
+    0% { opacity: 1; transform: translate(-50%, -50%) scale(0.4) rotate(-6deg); }
+    55% { opacity: 1; transform: translate(-50%, -50%) scale(1.18) rotate(2deg); }
+    100% { opacity: 0; transform: translate(-50%, -70%) scale(1) rotate(0deg); }
+  }
+  #start {
+    top: 58%; left: 50%; font-size: 24px; background: #a8e10c;
+    transform: translate(-50%, -50%) rotate(-2deg);
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+  #start.hidden, #boot.hidden { opacity: 0; pointer-events: none; }
+  #start { transition: opacity 0.3s; }
+  @keyframes pulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1) rotate(-2deg); }
+    50% { transform: translate(-50%, -50%) scale(1.07) rotate(-2deg); }
+  }
+  #boot {
+    position: fixed; inset: 0; background: #ffe9b8; z-index: 10;
+    display: flex; flex-direction: column; gap: 18px; align-items: center; justify-content: center;
+    transition: opacity 0.45s;
+  }
+  #boot .boot-brand { position: static; font-size: 26px; background: #ff3d7f; color: #fff4e0; transform: rotate(-2deg); }
+  #boot .boot-msg { font-weight: 800; color: #1b1430; opacity: 0.75; animation: blink 1.2s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: 0.25; } }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="hud">
+  <div id="brand" class="chip">JSR DIORAMA ▸ blender × three.js</div>
+  <div id="best" class="chip">BEST 0</div>
+  <div id="score">0</div>
+  <div id="flash"></div>
+  <div id="start" class="chip">PRESS ANY KEY ▸ SKATE</div>
+  <div id="hint" class="chip">WASD move · SPACE jump · E spray · land on rails to grind · R reset</div>
+</div>
+<div id="boot">
+  <div class="chip boot-brand">JSR DIORAMA</div>
+  <div class="boot-msg">warming up the diorama…</div>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
